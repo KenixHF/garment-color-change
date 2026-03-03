@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Garment Background Remover + Recolor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <h1>Garment Editor</h1>
+        <p class="subtitle">Upload garment image, remove background, clean mask, recolor, and download PNG.</p>
+
+        <label class="control">
+          <span>1) Upload image</span>
+          <input id="fileInput" type="file" accept="image/*" />
+        </label>
+
+        <label class="control">
+          <span>2) Background tolerance <strong id="toleranceValue">35</strong></span>
+          <input id="tolerance" type="range" min="5" max="100" value="35" />
+        </label>
+
+        <button id="removeBgBtn" type="button">Remove Background</button>
+
+        <div class="mask-block">
+          <p class="block-title">3) Mask cleanup brush</p>
+          <div class="tool-row">
+            <button id="eraseToolBtn" type="button" class="tool-btn active">Erase</button>
+            <button id="restoreToolBtn" type="button" class="tool-btn">Restore</button>
+          </div>
+          <label class="control">
+            <span>Brush size <strong id="brushSizeValue">24</strong> px</span>
+            <input id="brushSize" type="range" min="4" max="100" value="24" />
+          </label>
+          <p class="hint">Drag on canvas to edit mask after background removal.</p>
+        </div>
+
+        <div class="recolor-block">
+          <p class="block-title">4) Change garment color</p>
+          <label class="control inline-control">
+            <span>Pick color</span>
+            <input id="colorPicker" type="color" value="#d13d3d" />
+          </label>
+
+          <div class="rgb-row">
+            <label>
+              R
+              <input id="rInput" type="number" min="0" max="255" value="209" />
+            </label>
+            <label>
+              G
+              <input id="gInput" type="number" min="0" max="255" value="61" />
+            </label>
+            <label>
+              B
+              <input id="bInput" type="number" min="0" max="255" value="61" />
+            </label>
+          </div>
+
+          <button id="applyColorBtn" type="button">Apply Color</button>
+        </div>
+
+        <div class="actions">
+          <button id="resetBtn" type="button">Reset</button>
+          <button id="downloadRemovedBtn" type="button">Download Transparent PNG</button>
+          <button id="downloadColorBtn" type="button">Download Recolored PNG</button>
+        </div>
+
+        <p id="status" class="status">Upload an image to begin.</p>
+      </section>
+
+      <section class="canvas-wrap">
+        <canvas id="canvas"></canvas>
+        <p id="emptyState">No image loaded.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
